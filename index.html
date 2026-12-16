@@ -1,105 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookmark Separator</title>
+<meta name="description" content="Drag a separator into your bookmarks bar. One file, no dependencies.">
+<meta property="og:title" content="Bookmark Separator">
+<meta property="og:description" content="Drag a separator into your bookmarks bar.">
+<meta property="og:url" content="https://separator.skre.dev">
+<meta property="og:image" content="https://separator.skre.dev/assets/images/meta-tags.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6'/%3E%3Cpath d='M12 6v12' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  const s = location.search.slice(1).split("&")[0];
+  if (/^(vertical|horizontal|dot|space)$/.test(s)) {
+    document.querySelector("link[rel=icon]").href = `assets/images/${s}.svg`;
+    document.title = "⠀";
+  }
+</script>
+<style>
+  :root{color-scheme:light dark}
+  a[title]::before{content:attr(title)}
+  body{max-width:40em;margin:2em auto;padding:0 1em;font-family:sans-serif}
+  table{border-collapse:collapse}
+  th,td{border:1px solid;padding:.3em .6em;text-align:left}
+</style>
 
-<html lang="en" class="bg-zinc-950">
-  <head id="head-el">
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bookmark Separator</title>
-    <link rel="stylesheet" href="./assets/styles/style.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./assets/scripts/script.js"></script>
+<h1>Bookmark Separator</h1>
+<p>Drag a separator from the table into your bookmarks bar. It arrives without a name.</p>
+<table>
+  <tr><th>Separator<th>Looks like<th>Use it for
+  <tr><td><a href="/?vertical" title="vertical" aria-label="vertical">⠀</a><td>│<td>Between groups of bookmarks
+  <tr><td><a href="/?horizontal" title="horizontal" aria-label="horizontal">⠀</a><td>─<td>Between items in a bookmarks folder
+  <tr><td><a href="/?dot" title="dot" aria-label="dot">⠀</a><td>·<td>A quieter divider
+  <tr><td><a href="/?space" title="space" aria-label="space">⠀</a><td><td>An empty gap
+</table>
+<p>Preview: <code id="preview">Mail │ Docs │ News</code></p>
+<p><small><a href="https://github.com/sprechblase/bookmark-separator">Source</a> · one file · no dependencies<span id="kb"></span></small></p>
 
-    <meta http-equiv="content-Type" content="text/html; utf-8" />
-    <meta name="robots" content="INDEX,FOLLOW" />
-    <meta http-equiv="content-Language" content="en" />
-    <meta name="title" content="Bookmark Separator" />
-    <meta
-      name="description"
-      content="Easy-to-use browser bookmarks separator"
-    />
-    <meta name="author" content="Samuel Krebs" />
-    <meta name="publisher" content="Samuel Krebs" />
-    <meta name="copyright" content="skre.dev" />
-    <meta name="page-topic" content="Tool" />
-    <meta http-equiv="Reply-to" content="hi@skre.dev" />
-    <meta name="expires" content="" />
-    <meta name="revisit-after" content="7 days" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://separator.skre.dev" />
-    <meta property="og:title" content="Bookmark Separator" />
-    <meta
-      property="og:description"
-      content="Easy-to-use browser bookmarks separator"
-    />
-    <meta
-      property="og:image"
-      content="https://separator.skre.dev/assets/images/meta-tags.png"
-    />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://separator.skre.dev" />
-    <meta property="twitter:title" content="Bookmark Separator" />
-    <meta
-      property="twitter:description"
-      content="Easy-to-use browser bookmarks separator"
-    />
-    <meta
-      property="twitter:image"
-      content="https://separator.skre.dev/assets/images/meta-tags.png"
-    />
-  </head>
-  <body class="sm:container mx-auto w-[85vw] h-auto">
-    <div
-      class="flex sm:min-h-[91vh] min-h-[88vh] flex-col items-center justify-center text-center px-2 py-8"
-    >
-      <a
-        href="https://github.com/skredev/bookmark-separator"
-        class="text-zinc-50 mb-5 sm:text-lg flex items-center gap-2 underline underline-offset-4"
-        >Follow along on GitHub
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="text-zinc-50 lucide lucide-move-up-right w-4 h-4 font-extrabold"
-        >
-          <path d="M13 5H19V11"></path>
-          <path d="M19 5L5 19"></path>
-        </svg>
-      </a>
-      <h1 class="text-zinc-50 text-2xl font-bold mb-8 sm:text-6xl">
-        Bookmark Separator
-      </h1>
-      <p
-        class="text-zinc-400 mb-4 sm:text-xl max-w-[800px] text-muted-foreground"
-      >
-        For a vertical separator
-        <a href="/?vertical"
-          ><img
-            src="assets/images/dragme.svg"
-            class="inline-flex items-center justify-center whitespace-nowrap h-8 sm:h-11 px-4"
-        /></a>
-        into your bookmarks
-      </p>
-      <p
-        class="text-zinc-400 mb-4 sm:text-xl max-w-[800px] text-muted-foreground"
-      >
-        For a horizontal separator
-        <a href="/?horizontal"
-          ><img
-            src="assets/images/dragme.svg"
-            class="inline-flex items-center justify-center whitespace-nowrap h-8 sm:h-11 px-4"
-        /></a>
-        into your bookmarks
-      </p>
-    </div>
-  </body>
-</html>
+<script>
+  const glyph = { vertical: "│", horizontal: "─", dot: "·", space: " " };
+  for (const a of document.querySelectorAll("td a")) {
+    const id = a.getAttribute("aria-label");
+    const show = () => preview.textContent = `Mail ${glyph[id]} Docs ${glyph[id]} News`;
+    a.onpointerenter = a.onfocus = show;
+    a.ondragstart = e => {
+      show();
+      e.dataTransfer.setData("text/x-moz-url", a.href + "\n⠀"); // Firefox: blank name
+    };
+  }
+  onload = () => {
+    const n = performance.getEntriesByType("navigation")[0]?.encodedBodySize;
+    if (n) kb.textContent = ` · ${(n / 1024).toFixed(1)} KB`;
+  };
+</script>

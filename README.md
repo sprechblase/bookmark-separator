@@ -1,4 +1,5 @@
-<h1 align="center">Bookmark Separator</h1>
+# Bookmark Separator
 
-Easy-to-use browser bookmark separator – drag into bookmarks and enjoy – drag into bookmarks and enjoy 
+Easy-to-use browser bookmark separator: drag a link into your bookmarks bar and enjoy.
+
 > Licensed under MIT
